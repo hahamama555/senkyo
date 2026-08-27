@@ -1,1 +1,2158 @@
-# senkyo
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width,
+      initial-scale=1.0,
+      maximum-scale=1.0,
+      user-scalable=no">
+
+<title>なんでも総選挙</title>
+
+<style>
+
+*{
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
+}
+
+html,body{
+  margin:0;
+  padding:0;
+  background:#f3f3f5;
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "Hiragino Kaku Gothic ProN",
+    "Yu Gothic",
+    sans-serif;
+  color:#222;
+}
+
+body{
+  min-height:100vh;
+}
+
+button,
+input,
+textarea{
+  font-family:inherit;
+}
+
+button{
+  border:none;
+  cursor:pointer;
+}
+
+/* =========================
+   アプリ全体
+========================= */
+
+.app{
+  width:100%;
+  max-width:720px;
+  margin:0 auto;
+}
+
+/* =========================
+   上部メニュー
+========================= */
+
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:100;
+  width:100%;
+  display:flex;
+  gap:8px;
+  padding:8px;
+  background:#fff;
+  border-bottom:1px solid #ddd;
+}
+
+.topbar button{
+  flex:1;
+  height:46px;
+  border-radius:12px;
+  background:#eeeeee;
+  color:#333;
+  font-size:14px;
+  font-weight:900;
+}
+
+.topbar button.active{
+  background:#ff3b81;
+  color:#fff;
+}
+
+/* =========================
+   設定画面
+========================= */
+
+.settings{
+  padding:12px;
+}
+
+.card{
+  background:#fff;
+  border-radius:18px;
+  padding:16px;
+  margin-bottom:12px;
+  box-shadow:0 2px 10px rgba(0,0,0,.06);
+}
+
+.card h2{
+  margin:0 0 13px;
+  font-size:18px;
+}
+
+.card p{
+  font-size:12px;
+  color:#777;
+}
+
+label{
+  display:block;
+  margin:11px 0 5px;
+  font-size:13px;
+  font-weight:900;
+}
+
+input[type="text"],
+input[type="number"],
+textarea{
+  width:100%;
+  border:1px solid #ddd;
+  border-radius:10px;
+  background:#fff;
+  font-size:16px;
+  padding:9px 11px;
+  outline:none;
+}
+
+input[type="text"],
+input[type="number"]{
+  height:44px;
+}
+
+textarea{
+  min-height:80px;
+  resize:vertical;
+}
+
+input:focus,
+textarea:focus{
+  border-color:#ff3b81;
+}
+
+/* =========================
+   ボタン
+========================= */
+
+.primary{
+  width:100%;
+  min-height:48px;
+  border-radius:12px;
+  background:#ff3b81;
+  color:#fff;
+  font-size:16px;
+  font-weight:900;
+}
+
+.secondary{
+  min-height:42px;
+  padding:0 14px;
+  border-radius:10px;
+  background:#eeeeee;
+  color:#333;
+  font-weight:900;
+}
+
+.danger{
+  background:#ffeaea;
+  color:#d00000;
+}
+
+/* =========================
+   候補者設定
+========================= */
+
+.item{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  margin-bottom:7px;
+}
+
+.num{
+  width:28px;
+  flex:none;
+  text-align:center;
+  color:#ff3b81;
+  font-weight:900;
+}
+
+.candidate-input{
+  flex:1;
+  min-width:0;
+}
+
+.delete{
+  flex:none;
+  width:42px;
+  height:42px;
+  border-radius:10px;
+  background:#ffeaea;
+  color:#d00000;
+  font-size:18px;
+  font-weight:900;
+}
+
+/* =========================
+   ギフト設定
+========================= */
+
+.gift-item{
+  display:grid;
+  grid-template-columns:1fr 85px 42px;
+  gap:7px;
+  margin-bottom:7px;
+}
+
+.gift-name,
+.gift-votes{
+  min-width:0;
+}
+
+/* =========================
+   スイッチ
+========================= */
+
+.switch-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  min-height:45px;
+  font-size:14px;
+  font-weight:700;
+}
+
+.switch{
+  position:relative;
+  display:block;
+  width:52px;
+  height:30px;
+  margin:0;
+}
+
+.switch input{
+  width:0;
+  height:0;
+  opacity:0;
+}
+
+.slider{
+  position:absolute;
+  inset:0;
+  background:#ccc;
+  border-radius:30px;
+  transition:.2s;
+}
+
+.slider:before{
+  content:"";
+  position:absolute;
+  width:24px;
+  height:24px;
+  top:3px;
+  left:3px;
+  border-radius:50%;
+  background:#fff;
+  transition:.2s;
+}
+
+.switch input:checked + .slider{
+  background:#ff3b81;
+}
+
+.switch input:checked + .slider:before{
+  transform:translateX(22px);
+}
+
+/* =========================
+   投票画面
+========================= */
+
+.live{
+  min-height:calc(100vh - 62px);
+  padding:10px;
+}
+
+.live-board{
+  width:100%;
+  max-width:430px;
+  min-height:calc(100vh - 82px);
+  margin:0 auto;
+
+  background:
+    linear-gradient(
+      180deg,
+      #fff1f6 0%,
+      #ffffff 48%,
+      #fff7fb 100%
+    );
+
+  border-radius:24px;
+  padding:12px;
+  overflow:hidden;
+}
+
+/* =========================
+   タイトル
+========================= */
+
+.live-head{
+  text-align:center;
+  padding:7px 3px 10px;
+}
+
+.emoji{
+  font-size:30px;
+  line-height:1;
+}
+
+.live-title{
+  margin:5px 0;
+  font-size:27px;
+  line-height:1.2;
+  font-weight:950;
+  color:#ed286d;
+}
+
+.live-desc{
+  font-size:14px;
+  font-weight:800;
+  white-space:pre-wrap;
+}
+
+/* =========================
+   ギフト説明
+========================= */
+
+.gift-help{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:5px;
+  margin-top:8px;
+}
+
+.gift-chip{
+  padding:5px 9px;
+  border:1px solid #ffb6ce;
+  border-radius:20px;
+  background:#fff;
+  color:#d92565;
+  font-size:11px;
+  font-weight:900;
+}
+
+/* =========================
+   候補者一覧
+========================= */
+
+.candidate-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:7px;
+}
+
+.candidate{
+  position:relative;
+  min-height:76px;
+  padding:8px;
+
+  border:2px solid #eeeeee;
+  border-radius:14px;
+
+  background:#fff;
+
+  text-align:left;
+
+  transition:
+    transform .1s,
+    border-color .1s,
+    background .1s;
+}
+
+.candidate:active{
+  transform:scale(.97);
+}
+
+.candidate.selected{
+  border-color:#ff3b81;
+  background:#fff0f5;
+}
+
+/* 順位番号 */
+
+.candidate-rank{
+  position:absolute;
+  top:6px;
+  left:6px;
+
+  width:24px;
+  height:24px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  border-radius:50%;
+
+  background:#ff3b81;
+  color:#fff;
+
+  font-size:11px;
+  font-weight:900;
+}
+
+.candidate-name{
+  min-height:32px;
+  margin-left:30px;
+
+  font-size:14px;
+  line-height:1.2;
+  font-weight:900;
+}
+
+.vote-count{
+  margin-top:1px;
+
+  text-align:right;
+
+  color:#e91e63;
+
+  font-size:21px;
+  line-height:1;
+  font-weight:950;
+}
+
+.vote-label{
+  text-align:right;
+  color:#777;
+  font-size:9px;
+}
+
+/* =========================
+   投票操作パネル
+========================= */
+
+.vote-panel{
+  position:sticky;
+  bottom:0;
+
+  margin-top:10px;
+
+  padding:9px;
+
+  border:1px solid #eee;
+  border-radius:17px;
+
+  background:rgba(255,255,255,.96);
+
+  box-shadow:
+    0 -3px 14px rgba(0,0,0,.08);
+
+  backdrop-filter:blur(10px);
+}
+
+.selected-name{
+  margin-bottom:7px;
+  text-align:center;
+  font-size:14px;
+  font-weight:900;
+}
+
+/* =========================
+   ギフトボタン
+========================= */
+
+.gift-buttons{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6px;
+}
+
+.gift-button{
+  min-height:46px;
+
+  border-radius:11px;
+
+  background:#ff3b81;
+  color:#fff;
+
+  font-size:13px;
+  font-weight:900;
+}
+
+.gift-button:active{
+  transform:scale(.97);
+}
+
+.gift-button span{
+  display:block;
+  margin-top:2px;
+  font-size:10px;
+  opacity:.9;
+}
+
+/* =========================
+   手動投票
+========================= */
+
+.manual-buttons{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:6px;
+  margin-top:6px;
+}
+
+.manual-buttons button{
+  min-height:38px;
+  border-radius:9px;
+  background:#eee;
+  color:#333;
+  font-size:12px;
+  font-weight:900;
+}
+
+/* =========================
+   下部操作
+========================= */
+
+.live-actions{
+  display:flex;
+  gap:6px;
+  margin-top:6px;
+}
+
+.live-actions button{
+  flex:1;
+  min-height:38px;
+  border-radius:9px;
+  background:#eee;
+  color:#333;
+  font-size:12px;
+  font-weight:900;
+}
+
+/* =========================
+   投票演出
+========================= */
+
+.pop{
+  position:fixed;
+
+  left:50%;
+  top:42%;
+
+  transform:
+    translate(-50%,-50%)
+    scale(.7);
+
+  z-index:999;
+
+  padding:17px 23px;
+
+  border-radius:20px;
+
+  background:#ff3b81;
+  color:#fff;
+
+  font-size:21px;
+  font-weight:950;
+
+  opacity:0;
+  pointer-events:none;
+}
+
+.pop.show{
+  animation:pop .8s ease;
+}
+
+@keyframes pop{
+
+  0%{
+    opacity:0;
+    transform:
+      translate(-50%,-50%)
+      scale(.7);
+  }
+
+  20%{
+    opacity:1;
+    transform:
+      translate(-50%,-50%)
+      scale(1.05);
+  }
+
+  70%{
+    opacity:1;
+    transform:
+      translate(-50%,-50%)
+      scale(1);
+  }
+
+  100%{
+    opacity:0;
+    transform:
+      translate(-50%,-50%)
+      scale(.9);
+  }
+
+}
+
+/* =========================
+   PC表示
+========================= */
+
+@media(min-width:700px){
+
+  .candidate-grid{
+    grid-template-columns:
+      repeat(3,1fr);
+  }
+
+  .live-board{
+    min-height:800px;
+  }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="app">
+
+  <!-- =====================
+       上部メニュー
+  ====================== -->
+
+  <div class="topbar">
+
+    <button
+      id="settingsBtn"
+      class="active"
+      onclick="showScreen('settings')">
+
+      ⚙️ 設定
+
+    </button>
+
+    <button
+      id="liveBtn"
+      onclick="showScreen('live')">
+
+      📺 投票画面
+
+    </button>
+
+  </div>
+
+
+  <!-- =====================
+       設定画面
+  ====================== -->
+
+  <section
+    id="settingsScreen"
+    class="settings">
+
+
+    <!-- 企画設定 -->
+
+    <div class="card">
+
+      <h2>📝 企画設定</h2>
+
+      <label>
+        タイトル
+      </label>
+
+      <input
+        id="titleInput"
+        type="text"
+        placeholder="男性アイドル総選挙">
+
+
+      <label>
+        説明文
+      </label>
+
+      <textarea
+        id="descInput"
+        placeholder="推しに投票してね！">
+      </textarea>
+
+    </div>
+
+
+    <!-- 候補者 -->
+
+    <div class="card">
+
+      <h2>
+        👑 候補者設定
+      </h2>
+
+      <div
+        id="candidateSettings">
+      </div>
+
+      <button
+        class="secondary"
+        style="width:100%;"
+        onclick="addCandidate()">
+
+        ＋ 候補者を追加
+
+      </button>
+
+      <p>
+        ※最大30人まで登録できます。
+      </p>
+
+    </div>
+
+
+    <!-- ギフト -->
+
+    <div class="card">
+
+      <h2>
+        🎁 ギフト投票設定
+      </h2>
+
+      <p>
+        ギフト名と、そのギフト1個あたりの
+        投票数を自由に設定できます。
+      </p>
+
+      <div
+        id="giftSettings">
+      </div>
+
+      <button
+        class="secondary"
+        style="width:100%;"
+        onclick="addGift()">
+
+        ＋ ギフトを追加
+
+      </button>
+
+      <p>
+        ※最大6種類まで登録できます。
+      </p>
+
+    </div>
+
+
+    <!-- 表示設定 -->
+
+    <div class="card">
+
+      <h2>
+        ⚙️ 表示設定
+      </h2>
+
+
+      <div class="switch-row">
+
+        <span>
+          順位を表示する
+        </span>
+
+        <label class="switch">
+
+          <input
+            id="rankingToggle"
+            type="checkbox"
+            checked
+            onchange="saveSettings()">
+
+          <span class="slider"></span>
+
+        </label>
+
+      </div>
+
+
+      <div class="switch-row">
+
+        <span>
+          投票数を表示する
+        </span>
+
+        <label class="switch">
+
+          <input
+            id="countToggle"
+            type="checkbox"
+            checked
+            onchange="saveSettings()">
+
+          <span class="slider"></span>
+
+        </label>
+
+      </div>
+
+    </div>
+
+
+    <!-- 保存 -->
+
+    <div class="card">
+
+      <button
+        class="primary"
+        onclick="
+          saveSettings();
+          showScreen('live');
+        ">
+
+        💾 保存して投票画面へ
+
+      </button>
+
+
+      <button
+        class="secondary danger"
+        style="
+          width:100%;
+          margin-top:9px;
+        "
+        onclick="resetVotes()">
+
+        🔄 投票数をすべて0にする
+
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================
+       投票画面
+  ====================== -->
+
+  <section
+    id="liveScreen"
+    class="live"
+    style="display:none;">
+
+
+    <div class="live-board">
+
+
+      <!-- タイトル -->
+
+      <div class="live-head">
+
+        <div class="emoji">
+          💗
+        </div>
+
+        <div
+          id="liveTitle"
+          class="live-title">
+        </div>
+
+        <div
+          id="liveDesc"
+          class="live-desc">
+        </div>
+
+        <div
+          id="giftHelp"
+          class="gift-help">
+        </div>
+
+      </div>
+
+
+      <!-- 候補者一覧 -->
+
+      <div
+        id="candidateGrid"
+        class="candidate-grid">
+      </div>
+
+
+      <!-- 投票パネル -->
+
+      <div class="vote-panel">
+
+
+        <div
+          id="selectedName"
+          class="selected-name">
+
+          👆 候補者をタップしてください
+
+        </div>
+
+
+        <!-- ギフト -->
+
+        <div
+          id="giftButtons"
+          class="gift-buttons">
+        </div>
+
+
+        <!-- 手動投票 -->
+
+        <div class="manual-buttons">
+
+          <button
+            onclick="manualVote(1)">
+
+            ＋1票
+
+          </button>
+
+          <button
+            onclick="manualVote(5)">
+
+            ＋5票
+
+          </button>
+
+          <button
+            onclick="manualVote(10)">
+
+            ＋10票
+
+          </button>
+
+          <button
+            onclick="manualVote(-1)">
+
+            −1票
+
+          </button>
+
+        </div>
+
+
+        <!-- 操作 -->
+
+        <div class="live-actions">
+
+          <button
+            onclick="showScreen('settings')">
+
+            ⚙️ 設定
+
+          </button>
+
+          <button
+            onclick="resetVotes()">
+
+            🔄 リセット
+
+          </button>
+
+        </div>
+
+
+      </div>
+
+    </div>
+
+  </section>
+
+</div>
+
+
+<!-- =====================
+     投票演出
+====================== -->
+
+<div
+  id="pop"
+  class="pop">
+</div>
+
+
+
+<script>
+
+/* =====================================================
+   初期データ
+===================================================== */
+
+let data = {
+
+  title:
+    "男性アイドル総選挙",
+
+  desc:
+    "推しに投票してね！",
+
+  ranking:
+    true,
+
+  count:
+    true,
+
+  candidates:[
+    {
+      name:"Snow Man",
+      votes:0
+    },
+    {
+      name:"SixTONES",
+      votes:0
+    },
+    {
+      name:"King & Prince",
+      votes:0
+    },
+    {
+      name:"なにわ男子",
+      votes:0
+    },
+    {
+      name:"WEST.",
+      votes:0
+    },
+    {
+      name:"Travis Japan",
+      votes:0
+    },
+    {
+      name:"Hey! Say! JUMP",
+      votes:0
+    },
+    {
+      name:"Kis-My-Ft2",
+      votes:0
+    }
+  ],
+
+  gifts:[
+    {
+      name:"ハートミー",
+      votes:1
+    },
+    {
+      name:"ミシカベア",
+      votes:5
+    },
+    {
+      name:"ドーナツ",
+      votes:10
+    }
+  ]
+
+};
+
+
+/* 現在選択中の候補者 */
+
+let selectedCandidate = null;
+
+
+/* =====================================================
+   HTMLエスケープ
+===================================================== */
+
+function escapeHtml(text){
+
+  return String(text)
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;")
+    .replace(/'/g,"&#039;");
+
+}
+
+
+/* =====================================================
+   データ保存
+===================================================== */
+
+function saveData(){
+
+  localStorage.setItem(
+    "voteToolData",
+    JSON.stringify(data)
+  );
+
+}
+
+
+/* =====================================================
+   データ読み込み
+===================================================== */
+
+function loadData(){
+
+  const saved =
+    localStorage.getItem(
+      "voteToolData"
+    );
+
+  if(saved){
+
+    try{
+
+      const parsed =
+        JSON.parse(saved);
+
+      data = {
+        ...data,
+        ...parsed
+      };
+
+    }
+    catch(error){
+
+      console.log(
+        "保存データを読み込めませんでした"
+      );
+
+    }
+
+  }
+
+  renderSettings();
+
+  renderLive();
+
+}
+
+
+/* =====================================================
+   設定を保存
+===================================================== */
+
+function saveSettings(){
+
+  /* タイトル */
+
+  data.title =
+    document
+      .getElementById("titleInput")
+      .value;
+
+
+  /* 説明 */
+
+  data.desc =
+    document
+      .getElementById("descInput")
+      .value;
+
+
+  /* 表示設定 */
+
+  data.ranking =
+    document
+      .getElementById("rankingToggle")
+      .checked;
+
+
+  data.count =
+    document
+      .getElementById("countToggle")
+      .checked;
+
+
+  /* 候補者 */
+
+  document
+    .querySelectorAll(
+      ".candidate-input"
+    )
+    .forEach(
+      (input,index)=>{
+
+        if(
+          data.candidates[index]
+        ){
+
+          data.candidates[index]
+            .name =
+              input.value;
+
+        }
+
+      }
+    );
+
+
+  /* ギフト名 */
+
+  document
+    .querySelectorAll(
+      ".gift-name"
+    )
+    .forEach(
+      (input,index)=>{
+
+        if(
+          data.gifts[index]
+        ){
+
+          data.gifts[index]
+            .name =
+              input.value;
+
+        }
+
+      }
+    );
+
+
+  /* ギフト投票数 */
+
+  document
+    .querySelectorAll(
+      ".gift-votes"
+    )
+    .forEach(
+      (input,index)=>{
+
+        if(
+          data.gifts[index]
+        ){
+
+          let value =
+            parseInt(
+              input.value,
+              10
+            );
+
+          if(
+            isNaN(value)
+          ){
+
+            value=0;
+
+          }
+
+          data.gifts[index]
+            .votes =
+              Math.max(
+                0,
+                value
+              );
+
+        }
+
+      }
+    );
+
+
+  saveData();
+
+  renderLive();
+
+}
+
+
+/* =====================================================
+   設定画面描画
+===================================================== */
+
+function renderSettings(){
+
+  document
+    .getElementById("titleInput")
+    .value =
+      data.title;
+
+
+  document
+    .getElementById("descInput")
+    .value =
+      data.desc;
+
+
+  document
+    .getElementById("rankingToggle")
+    .checked =
+      data.ranking;
+
+
+  document
+    .getElementById("countToggle")
+    .checked =
+      data.count;
+
+
+  /* -----------------
+     候補者
+  ----------------- */
+
+  const candidateBox =
+    document
+      .getElementById(
+        "candidateSettings"
+      );
+
+  candidateBox.innerHTML="";
+
+
+  data.candidates
+    .forEach(
+      (candidate,index)=>{
+
+        const div =
+          document.createElement(
+            "div"
+          );
+
+        div.className =
+          "item";
+
+
+        div.innerHTML = `
+
+          <div class="num">
+            ${index+1}
+          </div>
+
+          <input
+            class="candidate-input"
+            type="text"
+            value="${escapeHtml(candidate.name)}"
+            placeholder="候補者名">
+
+          <button
+            class="delete"
+            onclick="
+              deleteCandidate(${index})
+            ">
+
+            ×
+
+          </button>
+
+        `;
+
+
+        candidateBox
+          .appendChild(div);
+
+      }
+    );
+
+
+  /* -----------------
+     ギフト
+  ----------------- */
+
+  const giftBox =
+    document
+      .getElementById(
+        "giftSettings"
+      );
+
+  giftBox.innerHTML="";
+
+
+  data.gifts
+    .forEach(
+      (gift,index)=>{
+
+        const div =
+          document.createElement(
+            "div"
+          );
+
+        div.className =
+          "gift-item";
+
+
+        div.innerHTML = `
+
+          <input
+            class="gift-name"
+            type="text"
+            value="${escapeHtml(gift.name)}"
+            placeholder="ギフト名">
+
+          <input
+            class="gift-votes"
+            type="number"
+            min="0"
+            value="${gift.votes}"
+            placeholder="票">
+
+          <button
+            class="delete"
+            onclick="
+              deleteGift(${index})
+            ">
+
+            ×
+
+          </button>
+
+        `;
+
+
+        giftBox
+          .appendChild(div);
+
+      }
+    );
+
+}
+
+
+/* =====================================================
+   候補者追加
+===================================================== */
+
+function addCandidate(){
+
+  if(
+    data.candidates.length >= 30
+  ){
+
+    alert(
+      "候補者は最大30人までです。"
+    );
+
+    return;
+
+  }
+
+
+  data.candidates.push({
+
+    name:
+      "新しい候補者",
+
+    votes:
+      0
+
+  });
+
+
+  saveData();
+
+  renderSettings();
+
+}
+
+
+/* =====================================================
+   候補者削除
+===================================================== */
+
+function deleteCandidate(index){
+
+  if(
+    !confirm(
+      "この候補者を削除しますか？"
+    )
+  ){
+
+    return;
+
+  }
+
+
+  data.candidates
+    .splice(
+      index,
+      1
+    );
+
+
+  if(
+    selectedCandidate === index
+  ){
+
+    selectedCandidate =
+      null;
+
+  }
+  else if(
+    selectedCandidate > index
+  ){
+
+    selectedCandidate--;
+
+  }
+
+
+  saveData();
+
+  renderSettings();
+
+  renderLive();
+
+}
+
+
+/* =====================================================
+   ギフト追加
+===================================================== */
+
+function addGift(){
+
+  if(
+    data.gifts.length >= 6
+  ){
+
+    alert(
+      "ギフトは最大6種類までです。"
+    );
+
+    return;
+
+  }
+
+
+  data.gifts.push({
+
+    name:
+      "新しいギフト",
+
+    votes:
+      1
+
+  });
+
+
+  saveData();
+
+  renderSettings();
+
+  renderLive();
+
+}
+
+
+/* =====================================================
+   ギフト削除
+===================================================== */
+
+function deleteGift(index){
+
+  if(
+    !confirm(
+      "このギフトを削除しますか？"
+    )
+  ){
+
+    return;
+
+  }
+
+
+  data.gifts
+    .splice(
+      index,
+      1
+    );
+
+
+  saveData();
+
+  renderSettings();
+
+  renderLive();
+
+}
+
+
+/* =====================================================
+   投票画面描画
+===================================================== */
+
+function renderLive(){
+
+  /* タイトル */
+
+  document
+    .getElementById("liveTitle")
+    .textContent =
+      data.title;
+
+
+  /* 説明 */
+
+  document
+    .getElementById("liveDesc")
+    .textContent =
+      data.desc;
+
+
+  /* -----------------
+     ギフト説明
+  ----------------- */
+
+  const giftHelp =
+    document
+      .getElementById(
+        "giftHelp"
+      );
+
+  giftHelp.innerHTML="";
+
+
+  data.gifts
+    .forEach(
+      gift=>{
+
+        const chip =
+          document.createElement(
+            "div"
+          );
+
+        chip.className =
+          "gift-chip";
+
+
+        chip.textContent =
+          `${gift.name} → ${gift.votes}票`;
+
+
+        giftHelp
+          .appendChild(chip);
+
+      }
+    );
+
+
+  /* -----------------
+     候補者
+  ----------------- */
+
+  const grid =
+    document
+      .getElementById(
+        "candidateGrid"
+      );
+
+  grid.innerHTML="";
+
+
+  let list =
+    data.candidates
+      .map(
+        (candidate,index)=>({
+
+          ...candidate,
+
+          originalIndex:
+            index
+
+        })
+      );
+
+
+  /* ランキングONなら
+     投票数順 */
+
+  if(
+    data.ranking
+  ){
+
+    list.sort(
+      (a,b)=>
+        b.votes-a.votes
+    );
+
+  }
+
+
+  list.forEach(
+    (candidate,position)=>{
+
+      const button =
+        document.createElement(
+          "button"
+        );
+
+
+      button.className =
+        "candidate";
+
+
+      if(
+        selectedCandidate ===
+        candidate.originalIndex
+      ){
+
+        button.classList.add(
+          "selected"
+        );
+
+      }
+
+
+      const displayRank =
+        data.ranking
+        ? position+1
+        : candidate.originalIndex+1;
+
+
+      button.innerHTML = `
+
+        <div class="candidate-rank">
+
+          ${displayRank}
+
+        </div>
+
+        <div class="candidate-name">
+
+          ${escapeHtml(
+            candidate.name
+          )}
+
+        </div>
+
+        ${
+          data.count
+
+          ?
+
+          `
+
+          <div class="vote-count">
+
+            ${candidate.votes}
+
+          </div>
+
+          <div class="vote-label">
+
+            票
+
+          </div>
+
+          `
+
+          :
+
+          ""
+
+        }
+
+      `;
+
+
+      button.onclick =
+        function(){
+
+          selectedCandidate =
+            candidate.originalIndex;
+
+          renderLive();
+
+        };
+
+
+      grid
+        .appendChild(button);
+
+    }
+  );
+
+
+  /* -----------------
+     選択中候補者
+  ----------------- */
+
+  const selectedName =
+    document
+      .getElementById(
+        "selectedName"
+      );
+
+
+  if(
+    selectedCandidate === null
+  ){
+
+    selectedName.textContent =
+      "👆 候補者をタップしてください";
+
+  }
+  else{
+
+    const candidate =
+      data.candidates[
+        selectedCandidate
+      ];
+
+
+    if(candidate){
+
+      selectedName.textContent =
+        `🎯 ${candidate.name} に投票`;
+
+    }
+
+  }
+
+
+  /* -----------------
+     ギフトボタン
+  ----------------- */
+
+  const giftButtons =
+    document
+      .getElementById(
+        "giftButtons"
+      );
+
+  giftButtons.innerHTML="";
+
+
+  data.gifts
+    .forEach(
+      (gift,index)=>{
+
+        const button =
+          document.createElement(
+            "button"
+          );
+
+
+        button.className =
+          "gift-button";
+
+
+        button.innerHTML = `
+
+          🎁 ${escapeHtml(
+            gift.name
+          )}
+
+          <span>
+            ＋${gift.votes}票
+          </span>
+
+        `;
+
+
+        button.onclick =
+          function(){
+
+            giftVote(index);
+
+          };
+
+
+        giftButtons
+          .appendChild(button);
+
+      }
+    );
+
+}
+
+
+/* =====================================================
+   ギフト投票
+===================================================== */
+
+function giftVote(giftIndex){
+
+  /* 候補者未選択 */
+
+  if(
+    selectedCandidate === null
+  ){
+
+    alert(
+      "先に投票する候補者をタップしてください。"
+    );
+
+    return;
+
+  }
+
+
+  const candidate =
+    data.candidates[
+      selectedCandidate
+    ];
+
+
+  const gift =
+    data.gifts[
+      giftIndex
+    ];
+
+
+  if(
+    !candidate ||
+    !gift
+  ){
+
+    return;
+
+  }
+
+
+  /* 投票加算 */
+
+  candidate.votes +=
+    Number(
+      gift.votes
+    );
+
+
+  /* 保存 */
+
+  saveData();
+
+
+  /* 再描画 */
+
+  renderLive();
+
+
+  /* 演出 */
+
+  showPop(
+    `💗 ${gift.name} ＋${gift.votes}票`
+  );
+
+}
+
+
+/* =====================================================
+   手動投票
+===================================================== */
+
+function manualVote(value){
+
+  if(
+    selectedCandidate === null
+  ){
+
+    alert(
+      "先に投票する候補者をタップしてください。"
+    );
+
+    return;
+
+  }
+
+
+  const candidate =
+    data.candidates[
+      selectedCandidate
+    ];
+
+
+  if(!candidate){
+
+    return;
+
+  }
+
+
+  candidate.votes =
+    Math.max(
+      0,
+      candidate.votes +
+        value
+    );
+
+
+  saveData();
+
+  renderLive();
+
+
+  if(
+    value > 0
+  ){
+
+    showPop(
+      `＋${value}票`
+    );
+
+  }
+
+}
+
+
+/* =====================================================
+   投票リセット
+===================================================== */
+
+function resetVotes(){
+
+  if(
+    !confirm(
+      "すべての投票数を0にしますか？"
+    )
+  ){
+
+    return;
+
+  }
+
+
+  data.candidates
+    .forEach(
+      candidate=>{
+
+        candidate.votes=0;
+
+      }
+    );
+
+
+  saveData();
+
+  renderLive();
+
+}
+
+
+/* =====================================================
+   画面切り替え
+===================================================== */
+
+function showScreen(screen){
+
+  const settingsScreen =
+    document.getElementById(
+      "settingsScreen"
+    );
+
+  const liveScreen =
+    document.getElementById(
+      "liveScreen"
+    );
+
+  const settingsBtn =
+    document.getElementById(
+      "settingsBtn"
+    );
+
+  const liveBtn =
+    document.getElementById(
+      "liveBtn"
+    );
+
+
+  if(
+    screen === "settings"
+  ){
+
+    settingsScreen.style.display =
+      "block";
+
+    liveScreen.style.display =
+      "none";
+
+
+    settingsBtn.classList.add(
+      "active"
+    );
+
+    liveBtn.classList.remove(
+      "active"
+    );
+
+
+    renderSettings();
+
+  }
+  else{
+
+    saveSettings();
+
+
+    settingsScreen.style.display =
+      "none";
+
+    liveScreen.style.display =
+      "block";
+
+
+    settingsBtn.classList.remove(
+      "active"
+    );
+
+    liveBtn.classList.add(
+      "active"
+    );
+
+
+    renderLive();
+
+  }
+
+}
+
+
+/* =====================================================
+   投票演出
+===================================================== */
+
+function showPop(text){
+
+  const pop =
+    document.getElementById(
+      "pop"
+    );
+
+
+  pop.textContent =
+    text;
+
+
+  pop.classList.remove(
+    "show"
+  );
+
+
+  /* アニメーション再実行 */
+
+  void pop.offsetWidth;
+
+
+  pop.classList.add(
+    "show"
+  );
+
+}
+
+
+/* =====================================================
+   起動
+===================================================== */
+
+loadData();
+
+</script>
+
+</body>
+</html>
