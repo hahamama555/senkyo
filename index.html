@@ -361,21 +361,32 @@ textarea:focus{
 
 /* =========================
    候補者一覧
+   ★ 3列表示
 ========================= */
 
 .candidate-grid{
   display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:7px;
+
+  /* 3列 */
+  grid-template-columns:
+    repeat(3,1fr);
+
+  gap:6px;
 }
+
+/* =========================
+   候補者マス
+========================= */
 
 .candidate{
   position:relative;
-  min-height:76px;
-  padding:8px;
+
+  min-height:78px;
+
+  padding:7px 5px;
 
   border:2px solid #eeeeee;
-  border-radius:14px;
+  border-radius:13px;
 
   background:#fff;
 
@@ -400,50 +411,62 @@ textarea:focus{
 
 .candidate-rank{
   position:absolute;
-  top:6px;
-  left:6px;
 
-  width:24px;
-  height:24px;
+  top:5px;
+  left:5px;
 
-  display:flex;
-  align-items:center;
-  justify-content:center;
+  width:22px;
+  height:22px;
 
   border-radius:50%;
 
   background:#ff3b81;
   color:#fff;
 
-  font-size:11px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  font-size:10px;
   font-weight:900;
 }
+
+/* 候補者名 */
 
 .candidate-name{
-  min-height:32px;
-  margin-left:30px;
+  min-height:34px;
 
-  font-size:14px;
+  margin-left:26px;
+
+  font-size:12px;
   line-height:1.2;
+
   font-weight:900;
+
+  word-break:break-word;
 }
 
+/* 投票数 */
+
 .vote-count{
-  margin-top:1px;
+  margin-top:2px;
 
   text-align:right;
 
   color:#e91e63;
 
-  font-size:21px;
+  font-size:18px;
   line-height:1;
+
   font-weight:950;
 }
 
 .vote-label{
   text-align:right;
+
   color:#777;
-  font-size:9px;
+
+  font-size:8px;
 }
 
 /* =========================
@@ -471,8 +494,11 @@ textarea:focus{
 
 .selected-name{
   margin-bottom:7px;
+
   text-align:center;
+
   font-size:14px;
+
   font-weight:900;
 }
 
@@ -482,7 +508,10 @@ textarea:focus{
 
 .gift-buttons{
   display:grid;
-  grid-template-columns:1fr 1fr;
+
+  grid-template-columns:
+    repeat(2,1fr);
+
   gap:6px;
 }
 
@@ -495,6 +524,7 @@ textarea:focus{
   color:#fff;
 
   font-size:13px;
+
   font-weight:900;
 }
 
@@ -504,8 +534,11 @@ textarea:focus{
 
 .gift-button span{
   display:block;
+
   margin-top:2px;
+
   font-size:10px;
+
   opacity:.9;
 }
 
@@ -515,17 +548,25 @@ textarea:focus{
 
 .manual-buttons{
   display:grid;
-  grid-template-columns:repeat(4,1fr);
+
+  grid-template-columns:
+    repeat(4,1fr);
+
   gap:6px;
+
   margin-top:6px;
 }
 
 .manual-buttons button{
   min-height:38px;
+
   border-radius:9px;
+
   background:#eee;
   color:#333;
+
   font-size:12px;
+
   font-weight:900;
 }
 
@@ -535,17 +576,24 @@ textarea:focus{
 
 .live-actions{
   display:flex;
+
   gap:6px;
+
   margin-top:6px;
 }
 
 .live-actions button{
   flex:1;
+
   min-height:38px;
+
   border-radius:9px;
+
   background:#eee;
   color:#333;
+
   font-size:12px;
+
   font-weight:900;
 }
 
@@ -573,20 +621,24 @@ textarea:focus{
   color:#fff;
 
   font-size:21px;
+
   font-weight:950;
 
   opacity:0;
+
   pointer-events:none;
 }
 
 .pop.show{
-  animation:pop .8s ease;
+  animation:
+    pop .8s ease;
 }
 
 @keyframes pop{
 
   0%{
     opacity:0;
+
     transform:
       translate(-50%,-50%)
       scale(.7);
@@ -594,6 +646,7 @@ textarea:focus{
 
   20%{
     opacity:1;
+
     transform:
       translate(-50%,-50%)
       scale(1.05);
@@ -601,6 +654,7 @@ textarea:focus{
 
   70%{
     opacity:1;
+
     transform:
       translate(-50%,-50%)
       scale(1);
@@ -608,6 +662,7 @@ textarea:focus{
 
   100%{
     opacity:0;
+
     transform:
       translate(-50%,-50%)
       scale(.9);
@@ -620,11 +675,6 @@ textarea:focus{
 ========================= */
 
 @media(min-width:700px){
-
-  .candidate-grid{
-    grid-template-columns:
-      repeat(3,1fr);
-  }
 
   .live-board{
     min-height:800px;
@@ -640,6 +690,7 @@ textarea:focus{
 
 <div class="app">
 
+
   <!-- =====================
        上部メニュー
   ====================== -->
@@ -654,6 +705,7 @@ textarea:focus{
       ⚙️ 設定
 
     </button>
+
 
     <button
       id="liveBtn"
@@ -679,7 +731,10 @@ textarea:focus{
 
     <div class="card">
 
-      <h2>📝 企画設定</h2>
+      <h2>
+        📝 企画設定
+      </h2>
+
 
       <label>
         タイトル
@@ -703,7 +758,7 @@ textarea:focus{
     </div>
 
 
-    <!-- 候補者 -->
+    <!-- 候補者設定 -->
 
     <div class="card">
 
@@ -711,9 +766,11 @@ textarea:focus{
         👑 候補者設定
       </h2>
 
+
       <div
         id="candidateSettings">
       </div>
+
 
       <button
         class="secondary"
@@ -724,14 +781,15 @@ textarea:focus{
 
       </button>
 
+
       <p>
-        ※最大30人まで登録できます。
+        ※候補者は最大30人まで登録できます。
       </p>
 
     </div>
 
 
-    <!-- ギフト -->
+    <!-- ギフト設定 -->
 
     <div class="card">
 
@@ -739,14 +797,17 @@ textarea:focus{
         🎁 ギフト投票設定
       </h2>
 
+
       <p>
         ギフト名と、そのギフト1個あたりの
         投票数を自由に設定できます。
       </p>
 
+
       <div
         id="giftSettings">
       </div>
+
 
       <button
         class="secondary"
@@ -757,8 +818,9 @@ textarea:focus{
 
       </button>
 
+
       <p>
-        ※最大6種類まで登録できます。
+        ※ギフトは最大6種類まで登録できます。
       </p>
 
     </div>
@@ -779,6 +841,7 @@ textarea:focus{
           順位を表示する
         </span>
 
+
         <label class="switch">
 
           <input
@@ -787,7 +850,10 @@ textarea:focus{
             checked
             onchange="saveSettings()">
 
-          <span class="slider"></span>
+
+          <span
+            class="slider">
+          </span>
 
         </label>
 
@@ -800,6 +866,7 @@ textarea:focus{
           投票数を表示する
         </span>
 
+
         <label class="switch">
 
           <input
@@ -808,7 +875,10 @@ textarea:focus{
             checked
             onchange="saveSettings()">
 
-          <span class="slider"></span>
+
+          <span
+            class="slider">
+          </span>
 
         </label>
 
@@ -871,15 +941,18 @@ textarea:focus{
           💗
         </div>
 
+
         <div
           id="liveTitle"
           class="live-title">
         </div>
 
+
         <div
           id="liveDesc"
           class="live-desc">
         </div>
+
 
         <div
           id="giftHelp"
@@ -889,7 +962,9 @@ textarea:focus{
       </div>
 
 
-      <!-- 候補者一覧 -->
+      <!-- =================
+           候補者3列
+      ================== -->
 
       <div
         id="candidateGrid"
@@ -930,6 +1005,7 @@ textarea:focus{
 
           </button>
 
+
           <button
             onclick="manualVote(5)">
 
@@ -937,12 +1013,14 @@ textarea:focus{
 
           </button>
 
+
           <button
             onclick="manualVote(10)">
 
             ＋10票
 
           </button>
+
 
           <button
             onclick="manualVote(-1)">
@@ -954,7 +1032,7 @@ textarea:focus{
         </div>
 
 
-        <!-- 操作 -->
+        <!-- 下部操作 -->
 
         <div class="live-actions">
 
@@ -965,6 +1043,7 @@ textarea:focus{
 
           </button>
 
+
           <button
             onclick="resetVotes()">
 
@@ -973,7 +1052,6 @@ textarea:focus{
           </button>
 
         </div>
-
 
       </div>
 
@@ -1015,60 +1093,85 @@ let data = {
   count:
     true,
 
+
+  /* =================
+     初期候補者
+  ================= */
+
   candidates:[
+
     {
       name:"Snow Man",
       votes:0
     },
+
     {
       name:"SixTONES",
       votes:0
     },
+
     {
       name:"King & Prince",
       votes:0
     },
+
     {
       name:"なにわ男子",
       votes:0
     },
+
     {
       name:"WEST.",
       votes:0
     },
+
     {
       name:"Travis Japan",
       votes:0
     },
+
     {
       name:"Hey! Say! JUMP",
       votes:0
     },
+
     {
       name:"Kis-My-Ft2",
       votes:0
     }
+
   ],
 
+
+  /* =================
+     初期ギフト
+  ================= */
+
   gifts:[
+
     {
       name:"ハートミー",
       votes:1
     },
+
     {
       name:"ミシカベア",
       votes:5
     },
+
     {
       name:"ドーナツ",
       votes:10
     }
+
   ]
 
 };
 
 
-/* 現在選択中の候補者 */
+/* =====================================================
+   選択中の候補者
+===================================================== */
 
 let selectedCandidate = null;
 
@@ -1080,31 +1183,46 @@ let selectedCandidate = null;
 function escapeHtml(text){
 
   return String(text)
-    .replace(/&/g,"&amp;")
-    .replace(/</g,"&lt;")
-    .replace(/>/g,"&gt;")
-    .replace(/"/g,"&quot;")
-    .replace(/'/g,"&#039;");
+
+    .replace(
+      /[&<>"']/g,
+      function(match){
+
+        return {
+
+          "&":"&amp;",
+          "<":"&lt;",
+          ">":"&gt;",
+          '"':"&quot;",
+          "'":"&#039;"
+
+        }[match];
+
+      }
+    );
 
 }
 
 
 /* =====================================================
-   データ保存
+   保存
 ===================================================== */
 
 function saveData(){
 
   localStorage.setItem(
+
     "voteToolData",
+
     JSON.stringify(data)
+
   );
 
 }
 
 
 /* =====================================================
-   データ読み込み
+   読み込み
 ===================================================== */
 
 function loadData(){
@@ -1114,6 +1232,7 @@ function loadData(){
       "voteToolData"
     );
 
+
   if(saved){
 
     try{
@@ -1121,9 +1240,13 @@ function loadData(){
       const parsed =
         JSON.parse(saved);
 
+
       data = {
+
         ...data,
+
         ...parsed
+
       };
 
     }
@@ -1137,6 +1260,7 @@ function loadData(){
 
   }
 
+
   renderSettings();
 
   renderLive();
@@ -1145,49 +1269,63 @@ function loadData(){
 
 
 /* =====================================================
-   設定を保存
+   設定保存
 ===================================================== */
 
 function saveSettings(){
+
 
   /* タイトル */
 
   data.title =
     document
-      .getElementById("titleInput")
+      .getElementById(
+        "titleInput"
+      )
       .value;
 
 
-  /* 説明 */
+  /* 説明文 */
 
   data.desc =
     document
-      .getElementById("descInput")
+      .getElementById(
+        "descInput"
+      )
       .value;
 
 
-  /* 表示設定 */
+  /* 順位 */
 
   data.ranking =
     document
-      .getElementById("rankingToggle")
+      .getElementById(
+        "rankingToggle"
+      )
       .checked;
 
+
+  /* 投票数 */
 
   data.count =
     document
-      .getElementById("countToggle")
+      .getElementById(
+        "countToggle"
+      )
       .checked;
 
 
-  /* 候補者 */
+  /* =================
+     候補者名
+  ================= */
 
   document
     .querySelectorAll(
       ".candidate-input"
     )
     .forEach(
-      (input,index)=>{
+
+      function(input,index){
 
         if(
           data.candidates[index]
@@ -1200,17 +1338,21 @@ function saveSettings(){
         }
 
       }
+
     );
 
 
-  /* ギフト名 */
+  /* =================
+     ギフト名
+  ================= */
 
   document
     .querySelectorAll(
       ".gift-name"
     )
     .forEach(
-      (input,index)=>{
+
+      function(input,index){
 
         if(
           data.gifts[index]
@@ -1223,17 +1365,21 @@ function saveSettings(){
         }
 
       }
+
     );
 
 
-  /* ギフト投票数 */
+  /* =================
+     ギフト票数
+  ================= */
 
   document
     .querySelectorAll(
       ".gift-votes"
     )
     .forEach(
-      (input,index)=>{
+
+      function(input,index){
 
         if(
           data.gifts[index]
@@ -1245,6 +1391,7 @@ function saveSettings(){
               10
             );
 
+
           if(
             isNaN(value)
           ){
@@ -1252,6 +1399,7 @@ function saveSettings(){
             value=0;
 
           }
+
 
           data.gifts[index]
             .votes =
@@ -1263,6 +1411,7 @@ function saveSettings(){
         }
 
       }
+
     );
 
 
@@ -1279,33 +1428,48 @@ function saveSettings(){
 
 function renderSettings(){
 
+
+  /* タイトル */
+
   document
-    .getElementById("titleInput")
+    .getElementById(
+      "titleInput"
+    )
     .value =
       data.title;
 
 
+  /* 説明 */
+
   document
-    .getElementById("descInput")
+    .getElementById(
+      "descInput"
+    )
     .value =
       data.desc;
 
 
+  /* スイッチ */
+
   document
-    .getElementById("rankingToggle")
+    .getElementById(
+      "rankingToggle"
+    )
     .checked =
       data.ranking;
 
 
   document
-    .getElementById("countToggle")
+    .getElementById(
+      "countToggle"
+    )
     .checked =
       data.count;
 
 
-  /* -----------------
+  /* =================
      候補者
-  ----------------- */
+  ================= */
 
   const candidateBox =
     document
@@ -1313,17 +1477,20 @@ function renderSettings(){
         "candidateSettings"
       );
 
+
   candidateBox.innerHTML="";
 
 
   data.candidates
     .forEach(
-      (candidate,index)=>{
+
+      function(candidate,index){
 
         const div =
           document.createElement(
             "div"
           );
+
 
         div.className =
           "item";
@@ -1338,7 +1505,9 @@ function renderSettings(){
           <input
             class="candidate-input"
             type="text"
-            value="${escapeHtml(candidate.name)}"
+            value="${escapeHtml(
+              candidate.name
+            )}"
             placeholder="候補者名">
 
           <button
@@ -1358,12 +1527,13 @@ function renderSettings(){
           .appendChild(div);
 
       }
+
     );
 
 
-  /* -----------------
+  /* =================
      ギフト
-  ----------------- */
+  ================= */
 
   const giftBox =
     document
@@ -1371,17 +1541,20 @@ function renderSettings(){
         "giftSettings"
       );
 
+
   giftBox.innerHTML="";
 
 
   data.gifts
     .forEach(
-      (gift,index)=>{
+
+      function(gift,index){
 
         const div =
           document.createElement(
             "div"
           );
+
 
         div.className =
           "gift-item";
@@ -1392,7 +1565,9 @@ function renderSettings(){
           <input
             class="gift-name"
             type="text"
-            value="${escapeHtml(gift.name)}"
+            value="${escapeHtml(
+              gift.name
+            )}"
             placeholder="ギフト名">
 
           <input
@@ -1419,6 +1594,7 @@ function renderSettings(){
           .appendChild(div);
 
       }
+
     );
 
 }
@@ -1478,11 +1654,10 @@ function deleteCandidate(index){
   }
 
 
-  data.candidates
-    .splice(
-      index,
-      1
-    );
+  data.candidates.splice(
+    index,
+    1
+  );
 
 
   if(
@@ -1567,11 +1742,10 @@ function deleteGift(index){
   }
 
 
-  data.gifts
-    .splice(
-      index,
-      1
-    );
+  data.gifts.splice(
+    index,
+    1
+  );
 
 
   saveData();
@@ -1584,15 +1758,18 @@ function deleteGift(index){
 
 
 /* =====================================================
-   投票画面描画
+   投票画面
 ===================================================== */
 
 function renderLive(){
 
+
   /* タイトル */
 
   document
-    .getElementById("liveTitle")
+    .getElementById(
+      "liveTitle"
+    )
     .textContent =
       data.title;
 
@@ -1600,14 +1777,16 @@ function renderLive(){
   /* 説明 */
 
   document
-    .getElementById("liveDesc")
+    .getElementById(
+      "liveDesc"
+    )
     .textContent =
       data.desc;
 
 
-  /* -----------------
+  /* =================
      ギフト説明
-  ----------------- */
+  ================= */
 
   const giftHelp =
     document
@@ -1615,17 +1794,20 @@ function renderLive(){
         "giftHelp"
       );
 
+
   giftHelp.innerHTML="";
 
 
   data.gifts
     .forEach(
-      gift=>{
+
+      function(gift){
 
         const chip =
           document.createElement(
             "div"
           );
+
 
         chip.className =
           "gift-chip";
@@ -1639,12 +1821,13 @@ function renderLive(){
           .appendChild(chip);
 
       }
+
     );
 
 
-  /* -----------------
+  /* =================
      候補者
-  ----------------- */
+  ================= */
 
   const grid =
     document
@@ -1652,40 +1835,57 @@ function renderLive(){
         "candidateGrid"
       );
 
+
   grid.innerHTML="";
 
 
   let list =
-    data.candidates
-      .map(
-        (candidate,index)=>({
+    data.candidates.map(
+
+      function(candidate,index){
+
+        return {
 
           ...candidate,
 
           originalIndex:
             index
 
-        })
-      );
+        };
+
+      }
+
+    );
 
 
-  /* ランキングONなら
-     投票数順 */
+  /* =================
+     ランキング
+  ================= */
 
   if(
     data.ranking
   ){
 
     list.sort(
-      (a,b)=>
-        b.votes-a.votes
+
+      function(a,b){
+
+        return b.votes-a.votes;
+
+      }
+
     );
 
   }
 
 
+  /* =================
+     3列で表示
+  ================= */
+
   list.forEach(
-    (candidate,position)=>{
+
+    function(candidate,position){
 
       const button =
         document.createElement(
@@ -1696,6 +1896,8 @@ function renderLive(){
       button.className =
         "candidate";
 
+
+      /* 選択中 */
 
       if(
         selectedCandidate ===
@@ -1709,10 +1911,18 @@ function renderLive(){
       }
 
 
+      /* 順位 */
+
       const displayRank =
         data.ranking
-        ? position+1
-        : candidate.originalIndex+1;
+
+        ?
+
+        position+1
+
+        :
+
+        candidate.originalIndex+1;
 
 
       button.innerHTML = `
@@ -1723,6 +1933,7 @@ function renderLive(){
 
         </div>
 
+
         <div class="candidate-name">
 
           ${escapeHtml(
@@ -1730,6 +1941,7 @@ function renderLive(){
           )}
 
         </div>
+
 
         ${
           data.count
@@ -1761,6 +1973,8 @@ function renderLive(){
       `;
 
 
+      /* タップ */
+
       button.onclick =
         function(){
 
@@ -1773,15 +1987,18 @@ function renderLive(){
 
 
       grid
-        .appendChild(button);
+        .appendChild(
+          button
+        );
 
     }
+
   );
 
 
-  /* -----------------
-     選択中候補者
-  ----------------- */
+  /* =================
+     選択候補者表示
+  ================= */
 
   const selectedName =
     document
@@ -1816,9 +2033,9 @@ function renderLive(){
   }
 
 
-  /* -----------------
+  /* =================
      ギフトボタン
-  ----------------- */
+  ================= */
 
   const giftButtons =
     document
@@ -1826,12 +2043,14 @@ function renderLive(){
         "giftButtons"
       );
 
+
   giftButtons.innerHTML="";
 
 
   data.gifts
     .forEach(
-      (gift,index)=>{
+
+      function(gift,index){
 
         const button =
           document.createElement(
@@ -1850,7 +2069,9 @@ function renderLive(){
           )}
 
           <span>
+
             ＋${gift.votes}票
+
           </span>
 
         `;
@@ -1865,9 +2086,12 @@ function renderLive(){
 
 
         giftButtons
-          .appendChild(button);
+          .appendChild(
+            button
+          );
 
       }
+
     );
 
 }
@@ -1878,6 +2102,7 @@ function renderLive(){
 ===================================================== */
 
 function giftVote(giftIndex){
+
 
   /* 候補者未選択 */
 
@@ -1929,7 +2154,7 @@ function giftVote(giftIndex){
   saveData();
 
 
-  /* 再描画 */
+  /* 画面更新 */
 
   renderLive();
 
@@ -1937,7 +2162,9 @@ function giftVote(giftIndex){
   /* 演出 */
 
   showPop(
+
     `💗 ${gift.name} ＋${gift.votes}票`
+
   );
 
 }
@@ -1948,6 +2175,7 @@ function giftVote(giftIndex){
 ===================================================== */
 
 function manualVote(value){
+
 
   if(
     selectedCandidate === null
@@ -1977,9 +2205,12 @@ function manualVote(value){
 
   candidate.votes =
     Math.max(
+
       0,
+
       candidate.votes +
         value
+
     );
 
 
@@ -2002,7 +2233,7 @@ function manualVote(value){
 
 
 /* =====================================================
-   投票リセット
+   リセット
 ===================================================== */
 
 function resetVotes(){
@@ -2020,11 +2251,13 @@ function resetVotes(){
 
   data.candidates
     .forEach(
-      candidate=>{
+
+      function(candidate){
 
         candidate.votes=0;
 
       }
+
     );
 
 
@@ -2041,25 +2274,33 @@ function resetVotes(){
 
 function showScreen(screen){
 
+
   const settingsScreen =
-    document.getElementById(
-      "settingsScreen"
-    );
+    document
+      .getElementById(
+        "settingsScreen"
+      );
+
 
   const liveScreen =
-    document.getElementById(
-      "liveScreen"
-    );
+    document
+      .getElementById(
+        "liveScreen"
+      );
+
 
   const settingsBtn =
-    document.getElementById(
-      "settingsBtn"
-    );
+    document
+      .getElementById(
+        "settingsBtn"
+      );
+
 
   const liveBtn =
-    document.getElementById(
-      "liveBtn"
-    );
+    document
+      .getElementById(
+        "liveBtn"
+      );
 
 
   if(
@@ -2069,6 +2310,7 @@ function showScreen(screen){
     settingsScreen.style.display =
       "block";
 
+
     liveScreen.style.display =
       "none";
 
@@ -2076,6 +2318,7 @@ function showScreen(screen){
     settingsBtn.classList.add(
       "active"
     );
+
 
     liveBtn.classList.remove(
       "active"
@@ -2085,6 +2328,7 @@ function showScreen(screen){
     renderSettings();
 
   }
+
   else{
 
     saveSettings();
@@ -2093,6 +2337,7 @@ function showScreen(screen){
     settingsScreen.style.display =
       "none";
 
+
     liveScreen.style.display =
       "block";
 
@@ -2100,6 +2345,7 @@ function showScreen(screen){
     settingsBtn.classList.remove(
       "active"
     );
+
 
     liveBtn.classList.add(
       "active"
@@ -2120,9 +2366,10 @@ function showScreen(screen){
 function showPop(text){
 
   const pop =
-    document.getElementById(
-      "pop"
-    );
+    document
+      .getElementById(
+        "pop"
+      );
 
 
   pop.textContent =
